@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バースデー・リサーチ</title>
+    <style>
+        :root { --main-color: #4a90e2; --bg-color: #f4f7f9; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: var(--bg-color); text-align: center; padding: 20px; color: #333; }
+        .container { background: white; max-width: 500px; margin: 0 auto; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h1 { color: var(--main-color); font-size: 1.5rem; margin-bottom: 20px; }
+        input[type="date"] { padding: 12px; font-size: 1.1rem; border: 2px solid #ddd; border-radius: 10px; width: 80%; margin-bottom: 20px; outline: none; }
+        input[type="date"]:focus { border-color: var(--main-color); }
+        button { background-color: var(--main-color); color: white; border: none; padding: 15px 30px; font-size: 1.1rem; border-radius: 10px; cursor: pointer; transition: 0.3s; width: 80%; }
+        button:hover { background-color: #357abd; transform: translateY(-2px); }
+        
+        .result-area { margin-top: 30px; display: none; text-align: left; background: #f9f9f9; padding: 20px; border-radius: 15px; border-left: 5px solid var(--main-color); }
+        .result-item { margin-bottom: 15px; font-size: 1.1rem; }
+        .result-label { font-weight: bold; color: var(--main-color); display: block; font-size: 0.9rem; }
+        .info-text { font-size: 1.3rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎂 バースデー・リサーチ</h1>
+    <p>生年月日を入力してね！</p>
+    <input type="date" id="birth-date">
+    <br>
+    <button onclick="calculateInfo()">リサーチ開始！</button>
+
+    <div id="result" class="result-area">
+        <div class="result-item">
+            <span class="result-label">あなたの干支（えと）</span>
+            <span id="zodiac-result" class="info-text"></span>
+        </div>
+        <div class="result-item">
+            <span class="result-label">誕生石（たんじょうせき）</span>
+            <span id="stone-result" class="info-text"></span>
+        </div>
+        <div class="result-item">
+            <span class="result-label">誕生花（たんじょうばな）</span>
+            <span id="flower-result" class="info-text"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateInfo() {
+        const dateInput = document.getElementById('birth-date').value;
+        if (!dateInput) {
+            alert("日付を入力してね！");
+            return;
+        }
+
+        const date = new Date(dateInput);
+        const year = date.getFullYear();
+        const month = date.getMonth() + 1; // 0-11なので+1する
+
+        // 1. 干支の計算 (西暦を12で割った余りで判定)
+        const zodiacs = ["申（さる）", "酉（とり）", "戌（いぬ）", "亥（いのしし）", "子（ねずみ）", "丑（うし）", "寅（とら）", "卯（うさぎ）", "辰（たつ）", "巳（へび）", "午（うま）", "未（ひつじ）"];
+        const zodiacIndex = year % 12;
+        document.getElementById('zodiac-result').innerText = zodiacs[zodiacIndex];
+
+        // 2. 誕生石と誕生花のデータ (1月〜12月)
+        const birthInfo = {
+            1:  { stone: "ガーネット", flower: "スイセン" },
+            2:  { stone: "アメジスト", flower: "ウメ" },
+            3:  { stone: "アクアマリン", flower: "チューリップ" },
+            4:  { stone: "ダイヤモンド", flower: "サクラ" },
+            5:  { stone: "エメラルド", flower: "スズラン" },
+            6:  { stone: "ムーンストーン", flower: "アジサイ" },
+            7:  { stone: "ルビー", flower: "ヒマワリ" },
+            8:  { stone: "ペリドット", flower: "アサガオ" },
+            9:  { stone: "サファイア", flower: "ダリア" },
+            10: { stone: "オパール", flower: "コスモス" },
+            11: { stone: "トパーズ", flower: "キク" },
+            12: { stone: "ターコイズ", flower: "シクラメン" }
+        };
+
+        const info = birthInfo[month];
+        document.getElementById('stone-result').innerText = info.stone;
+        document.getElementById('flower-result').innerText = info.flower;
+
+        // 結果を表示する
+        document.getElementById('result').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
